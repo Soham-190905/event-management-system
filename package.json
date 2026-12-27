@@ -27,7 +27,7 @@
     "prepare": "husky",
     "lint": "eslint .",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "test:web": "npm run test -w apps/web --if-present",
+    "test:web": "npm run test -w packages/shared -w apps/web --if-present",
     "test:api": "npm run test -w apps/api --if-present",
     "build": "npm run build --workspaces --if-present"
   },
