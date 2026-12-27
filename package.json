@@ -3,10 +3,51 @@
   "private": true,
   "type": "module",
   "packageManager": "npm@11.21.3",
-  "engines": { "node": "24.24.0", "npm": "11.21.3" },
+  "engines": {
+    "node": "24.24.0",
+    "npm": "11.21.3"
+  },
   "devEngines": {
-    "runtime": { "name": "node", "version": "24.24.0", "onFail": "error" },
-    "packageManager": { "name": "npm", "version": "11.21.3", "onFail": "error" }
+    "runtime": {
+      "name": "node",
+      "version": "24.24.0",
+      "onFail": "error"
+    },
+    "packageManager": {
+      "name": "npm",
+      "version": "11.21.3",
+      "onFail": "error"
+    }
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "prepare": "husky",
+    "lint": "eslint .",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test:web": "npm run test -w apps/web --if-present",
+    "test:api": "npm run test -w apps/api --if-present",
+    "build": "npm run build --workspaces --if-present"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,yml,css,html}": "prettier --write"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "eslint": "9.39.5",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "husky": "9.1.7",
+    "lint-staged": "17.7.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0"
   },
   "allowScripts": {
     "prisma@7.10.1": true,
